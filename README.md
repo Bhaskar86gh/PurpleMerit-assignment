@@ -1,39 +1,448 @@
-﻿# Purple Merit frontend assignment â€” Creators.app
+﻿# \# Purple Merit - Frontend Developer Assignment
 
-A single React/Vite application implementing the login/onboarding and booking flows based on the 26 login and 19 booking SVG exports supplied for the assignment. Interactive HTML/CSS components, not full-screen SVG overlays.
+# 
 
-## Run locally
+# \## Project Overview
 
-Node.js 20+ and npm required.
+# 
 
-```sh
-npm install
-npm run dev
-```
+# A responsive frontend application implementing the creator authentication, onboarding, website customization and booking management flows provided in the Purple Merit Figma assignment.
 
-Open the URL printed by Vite. For a production build run `npm run build`; preview with `npm run preview`.
+# 
 
-## Demo walkthrough
+# The implementation focuses on design fidelity, interactive functionality, reusable React components, maintainable code and a consistent user experience.
 
-1. Click Sign In on the landing page. Existing account: `aanya@example.com`, password `Creator123!`. New account: any other valid email, password at least 8 characters including a letter, number and symbol.
-2. Mobile login: any 10-digit number, OTP `123456`. Password recovery and social login are simulated.
-3. Complete profile. Username `aanya`, `admin`, `creator` demonstrates unavailable username error. Other valid usernames proceed. Optional PNG/JPEG upload (under 10 MB, at least 300 Ã— 300 px); crop/zoom locally.
-4. Customize website, then choose Complete Building the Website or Skip to Dashboard. Both enter Bookings.
-5. Set up bookings: toggle days, add/edit/remove time slots, copy hours, add unavailable dates, change rules, save/discard. Saved availability uses localStorage when available.
-6. Back to Bookings: view requests, accept or decline, inspect upcoming calls, view past declined requests, copy demo booking link. The Demo call timing controls exercise scheduled, join-window and started states without waiting for a real appointment.
+# 
 
-## Design and architecture
+# \## Live Application
 
-`src/App.js` is the login/onboarding flow, `src/Booking.js` is the booking flow, `src/styles.css` and `src/booking.css` are scoped styling. `public/assets` contains extracted design imagery including booking avatars. All components are real interactive DOM controls. A responsive adaptation is provided for narrower viewports; only desktop reference designs were supplied. Some fonts, icons, website preview details, calendar UI (native date inputs), and booking dashboard variants are approximations, not pixel-perfect replicas. The design exports show inconsistent dashboard variants; the implementation combines shared states into a single coherent flow. Additional sidebar destinations are placeholders outside the assignment scope.
+# 
 
-## Verification
+# \*\*Deployment:\*\* https://purple-merit-assignment-sage.vercel.app/
 
-- `node --check src/App.js` and `node --check src/Booking.js` passed.
-- Offline Chromium harness using locally available React 16 UMD verified: add Monday hours, copy to Tuesday, add unavailable date, save, decline Priya request, accept Rohan request, join-window demonstration, unsaved discard, and email/password/profile/onboarding-to-booking navigation. No uncaught page errors during these checks. The harness is not the actual React 18/Vite production build.
-- The npm registry is unavailable in the execution environment; React 18/Vite production build and deployed URL must be verified locally or in CI. Full visual regression, accessibility audit and all screen-state checks remain outstanding.
-- Auth, OTP, password reset, refunds, AI calls, booking link and video meeting are simulated frontend behavior. No real payment, authentication, email, SMS, backend or video service is connected. Do not enter real credentials.
+# 
 
-## Deploy
+# \*\*Source Code:\*\* https://github.com/Bhaskar86gh/PurpleMerit-assignment
 
-Create one GitHub repository, push this project, then import it into Vercel. Vite preset, build command `npm run build`, output directory `dist`. `vercel.json` supplies the build settings. Open the deployment URL and repeat the demo walkthrough before submission.
+# 
+
+# \## Technology Stack
+
+# 
+
+# \- React.js 18
+
+# \- JavaScript (ES6+)
+
+# \- Vite 6
+
+# \- HTML5
+
+# \- CSS3
+
+# \- LocalStorage
+
+# \- Playwright
+
+# \- Git and GitHub
+
+# \- Vercel
+
+# 
+
+# \## Features
+
+# 
+
+# \### Authentication and Onboarding
+
+# 
+
+# \- Email-based login and registration
+
+# \- Mobile number login
+
+# \- OTP verification and resend
+
+# \- Password recovery
+
+# \- Password visibility toggle
+
+# \- Form validation and error states
+
+# \- Profile completion
+
+# \- Username availability validation
+
+# \- Profile photo upload and cropping
+
+# \- Website customization and preview
+
+# 
+
+# \### Booking Management
+
+# 
+
+# \- Bookings dashboard
+
+# \- Fan booking requests
+
+# \- Accept and decline requests
+
+# \- Booking details side panel
+
+# \- Upcoming and past booking states
+
+# \- Booking link interaction
+
+# \- Simulated video call states
+
+# 
+
+# \### Availability Management
+
+# 
+
+# \- Weekly availability scheduling
+
+# \- Add, edit and remove time slots
+
+# \- Copy availability across days
+
+# \- Interactive calendar and unavailable date selection
+
+# \- Booking rules configuration
+
+# \- Save and discard changes
+
+# \- Unsaved changes confirmation
+
+# \- LocalStorage-based availability persistence
+
+# 
+
+# \### User Interface
+
+# 
+
+# \- Implementation based on 45 supplied Figma design states
+
+# \- Original design imagery and profile assets
+
+# \- Responsive desktop and mobile layouts
+
+# \- Interactive forms, dialogs, popovers and notifications
+
+# \- Loading, validation, success and error states
+
+# 
+
+# \## Getting Started
+
+# 
+
+# \### Prerequisites
+
+# 
+
+# \- Node.js 20 or later
+
+# \- npm
+
+# 
+
+# \### Installation
+
+# 
+
+# ```bash
+
+# npm install
+
+# ```
+
+# 
+
+# \### Development Server
+
+# 
+
+# ```bash
+
+# npm run dev
+
+# ```
+
+# 
+
+# Open the local URL displayed in the terminal.
+
+# 
+
+# \### Production Build
+
+# 
+
+# ```bash
+
+# npm run build
+
+# ```
+
+# 
+
+# \### Preview Production Build
+
+# 
+
+# ```bash
+
+# npm run preview
+
+# ```
+
+# 
+
+# \## Demo Credentials
+
+# 
+
+# | Field | Value |
+
+# |---|---|
+
+# | Email | aanya@example.com |
+
+# | Password | Creator123! |
+
+# | Mobile number | Any valid 10-digit number |
+
+# | OTP | 123456 |
+
+# 
+
+# For registration, use another valid email address and a password containing at least eight characters, including a letter, number and symbol.
+
+# 
+
+# Usernames `aanya`, `admin` and `creator` demonstrate the username-unavailable validation state.
+
+# 
+
+# \## Application Walkthrough
+
+# 
+
+# 1\. Open the landing page.
+
+# 2\. Select Sign In or Join as a Creator.
+
+# 3\. Complete email or mobile authentication.
+
+# 4\. Complete the creator profile.
+
+# 5\. Customize the creator website.
+
+# 6\. Continue to the bookings dashboard.
+
+# 7\. Configure weekly availability and booking rules.
+
+# 8\. View, accept or decline booking requests.
+
+# 9\. Explore booking details and upcoming call states.
+
+# 
+
+# \## Project Structure
+
+# 
+
+# ```text
+
+# purplemerit-assignment/
+
+# |-- public/
+
+# |   |-- assets/
+
+# |-- src/
+
+# |   |-- App.js
+
+# |   |-- Booking.js
+
+# |   |-- styles.css
+
+# |   |-- booking.css
+
+# |-- tests/
+
+# |   |-- assignment.spec.cjs
+
+# |-- index.html
+
+# |-- package.json
+
+# |-- package-lock.json
+
+# |-- playwright.config.cjs
+
+# |-- playwright.live.config.cjs
+
+# |-- vercel.json
+
+# |-- README.md
+
+# ```
+
+# 
+
+# \## Quality Assurance
+
+# 
+
+# Playwright is used for automated browser-based functional testing.
+
+# 
+
+# \### Install Test Browser
+
+# 
+
+# ```bash
+
+# npx playwright install chromium
+
+# ```
+
+# 
+
+# \### Local Functional Testing
+
+# 
+
+# ```bash
+
+# npx playwright test --config=playwright.config.cjs
+
+# ```
+
+# 
+
+# \### Live Deployment Testing
+
+# 
+
+# ```bash
+
+# npx playwright test --config=playwright.live.config.cjs
+
+# ```
+
+# 
+
+# \### Verified Results
+
+# 
+
+# | Verification | Result |
+
+# |---|---|
+
+# | Local functional tests | 10/10 passed |
+
+# | Live deployment functional tests | 10/10 passed |
+
+# | Production build | Passed |
+
+# | Visual QA | 45 design states evaluated |
+
+# | Mobile onboarding test | Passed |
+
+# 
+
+# The automated tests cover authentication, password validation, password recovery, OTP verification, profile validation, photo cropping, availability management, booking interactions, unsaved changes and mobile onboarding.
+
+# 
+
+# \## Design Fidelity
+
+# 
+
+# The application was developed using the supplied Figma design references, covering 26 authentication and onboarding states and 19 booking-related states.
+
+# 
+
+# Visual QA was performed using browser screenshots and pixel-difference comparisons. Multiple refinement cycles addressed layout, original image assets, calendar controls, booking cards, dialogs, spacing and side-panel presentation.
+
+# 
+
+# Some visual differences remain in typography, icons, spacing, calendar presentation and dashboard variants. Exact pixel-perfect equivalence is not claimed.
+
+# 
+
+# Responsive adaptations have been implemented for smaller screens where desktop-only references were supplied.
+
+# 
+
+# \## Implementation Scope
+
+# 
+
+# This is a frontend-focused recruitment assignment.
+
+# 
+
+# Authentication, OTP delivery, password recovery, social login, payments, refunds and video calls are simulated for demonstration purposes.
+
+# 
+
+# No real authentication server, payment gateway, email service, SMS service or video conferencing backend is connected.
+
+# 
+
+# Please use the provided demonstration credentials rather than personal login credentials.
+
+# 
+
+# Additional navigation destinations outside the requested assignment scope are placeholders.
+
+# 
+
+# \## Deployment
+
+# 
+
+# The application is deployed on Vercel with GitHub integration.
+
+# 
+
+# \- Framework: Vite
+
+# \- Build command: `npm run build`
+
+# \- Output directory: `dist`
+
+# \- Environment variables: Not required
+
+# 
+
+# \## Author
+
+# 
+
+# Bhaskar Ghosh
+
+# 
+
+# Senior UI/UX Designer \& Frontend Developer
+
+# 
+
+# GitHub: https://github.com/Bhaskar86gh
+
+# 
+
+# Developed for the Purple Merit frontend-focused technical assessment.
 
