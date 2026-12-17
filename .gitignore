@@ -24,3 +24,6 @@ playwright.visual.config.cjs
 .vercel/
 Thumbs.db
 *.log
+
+live-test-results/
+live-playwright-report/

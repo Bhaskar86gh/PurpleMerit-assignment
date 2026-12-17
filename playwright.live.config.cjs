@@ -1,0 +1,1 @@
+﻿const config = require("./playwright.config.cjs"); module.exports = { ...config, webServer: undefined, use: { ...config.use, baseURL: "https://purple-merit-assignment-sage.vercel.app/" }, outputDir: "live-test-results", reporter: [["list"], ["html", { outputFolder: "live-playwright-report", open: "never" }]] };
