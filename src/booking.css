@@ -36,3 +36,42 @@
 .bk-detail-person{flex:1;min-width:0}.bk-detail-person h2{font-size:19px;margin:0 0 3px}.bk-detail-person p{font-size:12px}.bk-detail-person .bk-inline{gap:8px;margin-top:5px;flex-wrap:wrap}.bk-detail-person .bk-pill{margin:0;padding:3px 9px}.bk-detail-tag{background:#f4f4f6;color:#494953;padding:3px 9px;border-radius:10px;font-size:11px}
 .bk-detail-info{display:flex;flex-direction:column;gap:18px}.bk-detail-row{display:flex;gap:12px;align-items:flex-start}.bk-detail-icon{width:30px;height:30px;display:grid;place-items:center;background:#f4f4f6;border-radius:9px;color:#52525b;flex:none}.bk-detail-row strong{display:block;font-size:14px}.bk-detail-row p{font-size:12px;color:#777783;line-height:1.45}.bk-detail-row strong+p{margin-top:2px}.bk-detail-message{background:#f4f5f8;border-radius:12px;padding:15px 14px}.bk-detail-message strong{font-size:12px}.bk-detail-message p{font-size:14px;color:#34343c;margin-top:6px}.bk-drawer .bk-dialog-footer{border-top:1px solid #eee;padding-top:16px}.bk-btn.bk-outline-danger{color:#d94444;border-color:#e5a1a1}.bk-request-selected{border:2px solid #19191f}.bk-shade-decline .bk-dialog{gap:10px;border-radius:16px}.bk-shade-decline .bk-dialog textarea{border:1px solid #333;border-radius:8px;padding:10px;min-height:80px}.bk-message-count{text-align:right;color:#92929b;font-size:11px;margin-top:-8px!important}.bk-decline-help{margin-left:26px!important;font-size:11px;color:#888892}.bk-shade-decline .bk-note{margin-top:0;padding:10px 12px}.bk-shade-decline .bk-dialog-footer{margin-top:5px}.bk-shade-decline .bk-dialog label{font-size:12px}
 @media(max-width:650px){.bk-dialog.bk-drawer{width:100%;border-radius:0;padding:20px}.bk-detail-head{gap:10px}.bk-detail-avatar{width:40px;height:40px}}
+
+/* Final refinement: dashboard geometry and reference-specific summary layout. */
+.bk-nav-content svg{flex:0 0 16px;color:#626371}
+.bk-calls .bk-summary{display:grid;gap:16px}
+.bk-summary-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bk-summary .bk-panel{padding:14px;border-radius:12px;min-width:0}
+.bk-summary .bk-panel strong{display:block;font-size:26px;line-height:1.35;margin:8px 0 4px}
+.bk-summary .bk-panel p:last-child{font-size:12px;color:#8b8c99}
+.bk-request-message{font-size:13px;color:#626371;margin-top:6px!important}
+.bk-tools{padding:10px 14px;border-radius:10px;font-size:12px;color:#626371}
+.bk-tools summary{cursor:pointer;font-weight:500;line-height:1.6}
+.bk-tool-body{padding:12px 0 0}.bk-tools .bk-demo{margin-top:12px;padding:10px}
+.bk-home .bk-av-cols{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+.bk-home .bk-av-cols .bk-skeleton{min-height:380px}
+.bk-home .bk-notification{border-radius:14px;box-shadow:0 8px 24px #0002}
+.bk-home .bk-notification .bk-actions{justify-content:flex-end}
+.bk-shade-decline .bk-dialog{padding:28px;gap:9px}
+.bk-shade-decline .bk-dialog textarea{height:92px}
+.bk-shade-decline .bk-dialog-footer .bk-btn{padding:10px 18px}
+@media(min-width:1201px){
+.bk-sidebar{gap:5px;background:#f4f5f8;max-height:1024px}
+.bk-sidebar .bk-nav{padding:9px 10px}
+.bk-sidebar .bk-label.indent{margin-top:19px!important}
+.bk-calls .bk-head{margin-bottom:22px}
+.bk-calls .bk-divider{margin:24px 0 22px}
+.bk-calls .bk-request{padding:18px 20px;margin-bottom:12px}
+.bk-calls .bk-request-bottom{margin-top:10px}
+.bk-calls .bk-date{margin-top:12px!important}
+.bk-calls .bk-section-label{margin:18px 0 12px!important}
+.bk-calls .bk-next{padding:18px 20px}
+.bk-calls .bk-next .bk-person{margin:12px 0}
+.bk-calls .bk-agent{min-height:59px}
+.bk-after-decline .bk-summary-pair .bk-panel{min-height:140px}
+.bk-after-decline .bk-summary>.bk-panel{min-height:120px}
+.bk-root:has(.bk-shade-decline) .bk-calls .bk-stats,.bk-root:has(.bk-shade-decline) .bk-calls .bk-divider{display:none}
+.bk-root:has(.bk-shade-decline) .bk-calls .bk-cols{margin-top:32px}
+.bk-root:has(.bk-after-decline) .bk-toast{bottom:max(24px,calc(100vh - 992px));background:#159447}
+}
+@media(max-width:950px){.bk-home .bk-av-cols{grid-template-columns:1fr}.bk-home .bk-av-cols .bk-skeleton{min-height:200px}}
