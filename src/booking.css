@@ -119,3 +119,67 @@
  .bk-calls.bk-pending-details .bk-summary>.bk-panel{min-height:122px}
 }
 @media(max-width:650px){.bk-dialog.bk-drawer{padding:20px;gap:16px}.bk-detail-avatar{width:40px;height:40px}.bk-detail-person{min-width:0}}
+
+/* Targeted C5/C27 review corrections; no shared/global CSS refactor. */
+.bk-availability .bk-head h1{font-size:24px;font-weight:700;line-height:1.25}
+.bk-availability .bk-back{color:#5f5f69;font-weight:500;min-height:28px;padding:0}
+.bk-back .bk-icon-label{gap:6px}
+.bk-back .bk-icon{width:14px;height:14px;flex-basis:14px}
+.bk-availability .bk-day strong,.bk-availability .bk-panel h3{font-weight:700}
+.bk-availability .bk-day:has(input:not(:checked)) strong{font-weight:400}
+.bk-btn.bk-add-hours,.bk-btn.bk-icon-button{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;min-height:30px;padding:0;flex:none;border-radius:8px}
+.bk-add-hours .bk-icon{width:16px;height:16px;flex-basis:16px;color:#353241}
+.bk-select-wrap{position:relative;display:inline-flex;align-items:center;max-width:100%;min-width:0}
+.bk-root .bk-select-wrap select{appearance:none;-webkit-appearance:none;padding:8px 28px 8px 11px;min-height:32px;cursor:pointer;color:#19191f;font-weight:500}
+.bk-root .bk-select-zone select{padding:10px 33px 10px 35px;min-height:40px;border-radius:11px}
+.bk-select-globe,.bk-select-chevron{position:absolute;pointer-events:none;width:14px;height:14px;color:#5f5f69}
+.bk-select-globe{left:13px}
+.bk-select-chevron{right:11px}
+.bk-root .bk-rule .bk-select-wrap select{background:#f3f4f7;border:0;border-radius:10px}
+.bk-availability .bk-rule{min-height:32px;color:#353241;font-weight:500}
+.bk-availability .bk-rule+.bk-rule{margin-top:12px}
+.bk-unavailable-card{padding:10px 9px 10px 12px;min-height:55px;gap:12px;margin-bottom:10px!important;justify-content:flex-start}
+.bk-unavailable-date{flex:0 0 auto;min-width:44px;text-align:center}
+.bk-unavailable-date small{display:block;color:#8a8a96;font-size:10px;line-height:14px;font-weight:500}
+.bk-unavailable-date .bk-unavailable-range{display:block;font-size:15px;line-height:19px;font-weight:700;color:#19191f}
+.bk-unavailable-copy{min-width:0;flex:1}
+.bk-unavailable-copy strong{display:block;font-size:13px;line-height:18px;color:#19191f;font-weight:700;overflow-wrap:anywhere}
+.bk-unavailable-copy .bk-muted{font-size:12px;line-height:17px}
+.bk-btn.bk-remove-days{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:28px;min-height:28px;padding:0;color:#8a8a96}
+.bk-hours-note .bk-icon-label{display:flex;align-items:flex-start;gap:9px}
+.bk-hours-note .bk-icon{margin-top:2px;width:14px;height:14px;flex-basis:14px}
+.bk-account{position:relative;flex-wrap:nowrap;min-width:0}
+.bk-account-text{flex:1;min-width:0;overflow:hidden}
+.bk-account-text p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-btn.bk-account-toggle{display:flex;align-items:center;justify-content:center;width:22px;height:36px;min-height:36px;flex:none;padding:0}
+.bk-account-chevron{width:16px;height:28px;color:#5f5f69;display:block}
+.bk-account-menu{position:absolute;bottom:calc(100% + 6px);left:0;right:0;background:white;border:1px solid var(--bk-line);border-radius:10px;box-shadow:0 5px 18px #0002;padding:5px;z-index:7}
+.bk-account-menu .bk-btn{width:100%;padding:8px 12px;text-align:left}
+.bk-calendar .bk-between{margin-bottom:6px}
+.bk-btn.bk-calendar-nav{width:24px;height:24px;min-height:24px;padding:0;display:grid;place-items:center;color:#777783}
+.bk-calendar-nav .bk-icon{width:16px;height:16px}
+.bk-calendar .bk-calendar-day.endpoint{font-weight:600;border-radius:0}
+.bk-calendar .bk-calendar-day.range-start{border-radius:8px 0 0 8px}
+.bk-calendar .bk-calendar-day.range-end{border-radius:0 8px 8px 0}
+.bk-calendar .bk-calendar-day.range-start.range-end{border-radius:8px}
+.bk-date-summary{background:#f3f2f0;border-radius:10px;padding:10px 12px;font-size:13px;line-height:18px;font-weight:600;color:#19191f}
+.bk-date-summary .bk-icon-label{gap:8px}
+.bk-date-summary .bk-icon{width:14px;height:14px;flex-basis:14px;color:#353241}
+.bk-date-editor{font-size:12px;color:#626371}
+.bk-date-editor summary{cursor:pointer;line-height:18px}
+.bk-date-editor .bk-date-range{margin-top:6px}
+.bk-date-range input{min-height:34px;padding:6px 8px}
+.bk-conflict{background:#fff3e2;padding:14px 16px}
+.bk-conflict .bk-conflict-title{display:block;font-size:13px;font-weight:700;line-height:19px;margin-bottom:8px}
+.bk-conflict-title .bk-icon{width:14px;height:14px;flex-basis:14px}
+.bk-conflict .bk-conflict-call{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px;line-height:18px;color:#626371;margin:4px 0}
+.bk-conflict .bk-conflict-call strong{font-size:13px;color:#19191f;font-weight:700}
+.bk-conflict p:last-child{margin-top:9px;line-height:19px}
+.bk-unavailable-dialog{gap:14px}
+.bk-unavailable-dialog .bk-dialog-title h2{font-weight:700}
+.bk-unavailable-dialog .bk-dialog-footer .bk-btn{min-height:40px}
+.bk-shade-unavailable .bk-dialog{max-height:calc(100dvh - 40px);transform:none}
+@media(min-height:960px){.bk-shade-unavailable .bk-dialog{transform:translateY(-32px)}}
+.bk-detail-person h2,.bk-detail-row strong{font-weight:700}
+.bk-drawer .bk-dialog-footer .bk-btn{flex-shrink:0}
+@media(max-width:650px){.bk-unavailable-card{gap:8px}.bk-conflict .bk-conflict-call{gap:4px}.bk-drawer .bk-dialog-footer{flex-wrap:wrap}.bk-shade-unavailable .bk-dialog{max-height:calc(100dvh - 32px)}}

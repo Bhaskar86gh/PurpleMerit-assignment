@@ -54,6 +54,7 @@ test('website customization changes real preview and logout returns to landing',
   await expect(page.locator('.previewgrid')).toHaveCSS('font-family', /Figtree/);
   await capture(page, info, 'website-customized');
   await button(page, 'Complete Building the Website').click();
+  await button(page, 'Account options').click();
   await button(page, 'Log out').click();
   await expect(page.getByRole('heading', { name: 'Lo-Fi Dummy Headline Goes Here' })).toBeVisible();
 });
@@ -127,4 +128,48 @@ test('mobile pending drawer keeps both booking actions reachable', async ({ page
   await expect(button(dialog, 'Decline')).toBeInViewport();
   await button(dialog, 'Decline').click();
   await expect(page.getByRole('dialog', { name: 'decline', exact: true })).toBeVisible();
+});
+
+test('availability controls and date selection match the reviewed interaction', async ({ page }, info) => {
+  await onboard(page);
+  await button(page, 'Skip to Dashboard').click();
+  await button(page, 'Set up bookings ↗').click();
+  await expect(page.getByRole('heading', {name:'Availability',exact:true})).toHaveCSS('font-weight','700');
+  await expect(page.getByRole('button',{name:'Add hours for Monday'}).locator('svg')).toHaveCSS('width','16px');
+  await page.getByLabel('Timezone').selectOption('UTC');
+  await expect(page.getByLabel('Timezone')).toHaveValue('UTC');
+  await page.getByLabel('Break between calls').selectOption('30 min');
+  await expect(page.getByLabel('Break between calls')).toHaveValue('30 min');
+  await expect(page.locator('.bk-unavailable-card').first()).toContainText('15–18');
+  await expect(page.getByRole('button',{name:'Remove unavailable days'}).locator('svg')).toBeVisible();
+  await capture(page,info,'availability-review');
+  await button(page,'Add unavailable days').click();
+  const dialog=page.getByRole('dialog',{name:'unavailable',exact:true});
+  await expect(dialog.locator('.bk-date-summary')).toContainText('3 days unavailable');
+  await expect(dialog.locator('.bk-conflict-call strong').first()).toHaveCSS('font-weight','700');
+  await expect(dialog.locator('.bk-conflict-call strong').nth(1)).toHaveText('Mamaearth');
+  await dialog.getByRole('button',{name:'Next month'}).click();
+  await expect(dialog.getByText('November 2026',{exact:true})).toBeVisible();
+  await dialog.getByRole('button',{name:'Previous month'}).click();
+  await expect(dialog.getByText('October 2026',{exact:true})).toBeVisible();
+  await capture(page,info,'unavailable-days-review');
+  await button(dialog,'Cancel').click();
+  await expect(dialog).toHaveCount(0);
+});
+test('confirmed Meera booking offers cancellation, not pending-request actions', async ({ page },info) => {
+  await calls(page);
+  const row=page.locator('.bk-upcoming-row').filter({hasText:'Meera Iyer'});
+  await button(row,'Details').click();
+  const dialog=page.getByRole('dialog',{name:'details',exact:true});
+  await expect(dialog.getByRole('heading',{name:'Meera Iyer'})).toBeVisible();
+  await expect(button(dialog,'Decline')).toHaveCount(0);
+  await expect(button(dialog,'Accept')).toHaveCount(0);
+  await expect(button(dialog,'Cancel booking')).toBeInViewport();
+  await capture(page,info,'meera-upcoming-details');
+  await button(dialog,'Cancel booking').click();
+  const confirm=page.getByRole('dialog',{name:'cancel',exact:true});
+  await expect(confirm).toBeVisible();
+  await button(confirm,'Cancel booking').click();
+  await expect(row).toHaveCount(0);
+  await expect(page.getByRole('status')).toContainText('cancelled');
 });
