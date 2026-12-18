@@ -75,3 +75,47 @@
 .bk-root:has(.bk-after-decline) .bk-toast{bottom:max(24px,calc(100vh - 992px));background:#159447}
 }
 @media(max-width:950px){.bk-home .bk-av-cols{grid-template-columns:1fr}.bk-home .bk-av-cols .bk-skeleton{min-height:200px}}
+
+/* Final reference-driven booking corrections — scoped; no global stylesheet refactor. */
+.bk-icon{display:inline-block;width:16px;height:16px;flex:0 0 16px;vertical-align:middle;color:inherit;overflow:visible}
+.bk-icon-label{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.bk-nav-content svg{width:16px;height:16px;flex:0 0 16px;color:#5f5f69}
+.bk-nav-content{gap:10px}
+.bk-stat-label{display:flex;align-items:center;gap:5px}
+.bk-stat-label .bk-icon{width:19px;height:19px;flex-basis:19px;padding:2px;color:#613584;background:#e5deeb;border-radius:4px}
+.bk-pill .bk-icon{width:12px;height:12px;flex-basis:12px}
+.bk-pill .bk-icon-label{gap:4px}
+.bk-detail-icon{width:32px;height:32px;border-radius:8px;background:#f5f6f9;color:#353241}
+.bk-detail-icon .bk-icon{width:16px;height:16px}
+.bk-dialog.bk-drawer{padding:28px;gap:20px}
+.bk-detail-avatar{width:52px;height:52px;background:#f5f6f9}
+.bk-detail-head{gap:14px}
+.bk-detail-person h2{font-size:19px;line-height:24px;margin:0 0 3px}
+.bk-detail-person p{font-size:13px;line-height:18px}
+.bk-detail-person .bk-inline{margin-top:4px;gap:6px}
+.bk-detail-info{gap:16px}
+.bk-detail-row p{font-size:12px;line-height:17px}
+.bk-detail-row strong{line-height:20px}
+.bk-detail-message{padding:16px;background:#f5f6f9}
+.bk-detail-message strong{color:#626371}
+.bk-detail-message p{line-height:21px}
+.bk-drawer .bk-dialog-footer{padding-top:16px;border-top:1px solid #e2e0e6}
+.bk-drawer .bk-dialog-footer .bk-btn{min-height:41px;border-radius:10px;min-width:84px;font-size:14px}
+.bk-drawer .bk-dialog-footer .bk-outline-danger{min-width:89px;border-color:#d94848;color:#d94848}
+.bk-close{display:inline-flex;justify-content:center;align-items:center;min-width:24px;min-height:24px;padding:4px}
+.bk-close .bk-icon{width:16px;height:16px;color:#5f5f69}
+.bk-pending-details .bk-stats,.bk-pending-details .bk-divider{display:none}
+@media(min-width:1201px){
+ .bk-sidebar{gap:0;max-height:none;background:#f5f6f9}
+ .bk-sidebar .bk-logo{height:24px;margin-bottom:24px;flex:none}
+ .bk-sidebar .bk-label{margin:0 0 16px!important;line-height:14px}
+ .bk-sidebar .bk-label.indent{margin:23px 0 8px 10px!important;line-height:16px}
+ .bk-sidebar .bk-site-btn{height:56px;flex:none;border-radius:12px}
+ .bk-sidebar .bk-nav{height:44px;flex:none;padding:9px 10px;border-radius:8px}
+ .bk-sidebar .bk-account{min-height:63px;flex:none}
+ .bk-calls.bk-pending-details .bk-head{margin-bottom:22px}
+ .bk-calls.bk-pending-details .bk-request{padding:20px;margin-bottom:12px}
+ .bk-calls.bk-pending-details .bk-summary-pair .bk-panel{min-height:139px}
+ .bk-calls.bk-pending-details .bk-summary>.bk-panel{min-height:122px}
+}
+@media(max-width:650px){.bk-dialog.bk-drawer{padding:20px;gap:16px}.bk-detail-avatar{width:40px;height:40px}.bk-detail-person{min-width:0}}

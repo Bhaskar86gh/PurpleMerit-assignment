@@ -60,3 +60,15 @@
 .website-actions button{padding:20px 24px}
 }
 @media(max-width:700px){.overlay:has(.crop) .modal.crop{padding:24px;max-width:100%}.cropactions{grid-template-columns:1fr 1fr}}
+
+/* Localized crop/preview geometry: preserve all existing responsive and runtime behavior. */
+.modal.crop>.crop{padding:0}
+.modal.uploadFailed>.crop{padding:0}
+.crop-icon{width:16px;height:16px;color:#626371;display:block}
+.cropzoom input[type=range]{appearance:none;height:4px;border-radius:4px;background:#dedde5;cursor:pointer}
+.cropzoom input[type=range]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;background:#d4d3d6;border-radius:50%;border:0}
+.cropzoom input[type=range]::-moz-range-thumb{width:17px;height:17px;background:#d4d3d6;border-radius:50%;border:0}
+.preview-icon{width:12px;height:12px;color:#626371}
+.website .benefits .bk-icon-label{display:flex;align-items:center;gap:10px}
+.website .benefits .bk-icon{width:16px;height:16px;flex:none;color:#626371}
+@media(min-width:1201px){.website-grid{max-width:1336px}.website-actions .accentbtn{min-width:278px}.website-actions .secondary{min-width:217px}.website .first-post{grid-template-columns:2.4fr 1fr 1fr;grid-template-rows:94px 94px}}

@@ -1,7 +1,7 @@
 name: Frontend QA
 on:
   push:
-    branches: [final-visual-refinement]
+    branches: [final-visual-refinement, recovery-pre-claude]
   pull_request:
     branches: [main]
 permissions:
