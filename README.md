@@ -1,224 +1,134 @@
-# Purple Merit - Frontend Developer Assignment
+# Creators.app — Purple Merit Technical Assignment
 
-## Project Overview
+A responsive React application implementing the creator login, onboarding, website customization and booking-management workflows from the supplied Figma assignment. This is an interactive frontend prototype submitted for the Full Stack Developer assessment.
 
-A responsive frontend application implementing the creator authentication, onboarding, website customization and booking management flows provided in the Purple Merit Figma assignment.
+**[Live application](https://purple-merit-assignment-sage.vercel.app/)** · **[Source repository](https://github.com/Bhaskar86gh/PurpleMerit-assignment)**
 
-The implementation focuses on design fidelity, interactive functionality, reusable React components, maintainable code and a consistent user experience.
+## Review the application
 
-## Live Application
+Use the following demonstration credentials; no real account or personal information is required.
 
-**Deployment:** https://purple-merit-assignment-sage.vercel.app/
+| Field | Demo value |
+| --- | --- |
+| Email | `aanya@example.com` |
+| Password | `Creator123!` |
+| Mobile number | Any valid 10-digit Indian mobile number (use a fictional test number) |
+| OTP | `123456` |
 
-**Source Code:** https://github.com/Bhaskar86gh/PurpleMerit-assignment
+1. Open the live application and select **Sign In** or **Join as a Creator**.
+2. Continue with email or mobile authentication. To explore registration, use a different example email address and a password with at least eight characters, including letters, numbers and symbols.
+3. Complete the profile using an example name and an available username (such as `aanya.qa`). The usernames `aanya`, `admin` and `creator` demonstrate the unavailable-username state.
+4. Explore profile image upload/cropping and customize the website colour and font. Select **Complete Building the Website** or **Skip to Dashboard**.
+5. Select **Set up bookings** to configure weekly hours, timezone, booking rules and unavailable dates. Save the settings and select **Bookings** to access the booking list.
+6. Under **Needs your response**, open a pending request (Priya Sharma or Rohan Mehta) to test **Accept** and **Decline**. Confirmed upcoming bookings offer cancellation instead of another acceptance or decline.
+7. Explore upcoming calls, the more-options menu, booking history, and the local booking-page preview. Expand **Booking link and demo controls** to explore simulated call timing.
+8. Open account options in the sidebar to log out.
 
-## Technology Stack
+## Implemented functionality
 
-- React.js 18
-- JavaScript (ES6+)
-- Vite 6
-- HTML5
-- CSS3
-- LocalStorage
-- Playwright
-- Git and GitHub
-- Vercel
+| Module | Features |
+| --- | --- |
+| Authentication | Email login and registration, mobile OTP, password validation, password visibility, recovery and form feedback |
+| Onboarding | Profile completion, username validation, photo upload, crop and zoom |
+| Website customization | Interactive colour and font selection with live preview |
+| Booking management | Pending requests, request details, acceptance, decline reasons and optional message, confirmed bookings, cancellation, history and simulated call joining |
+| Availability | Weekly schedule, add/edit/remove time slots, copy hours, timezone, booking rules, unavailable-date calendar, conflict warnings, validation and save/discard |
+| Interface | Responsive layouts, SVG icons, dialogs, drawers, popovers and notifications |
 
-## Features
+Availability settings are saved in browser localStorage. Booking transitions are demonstrated using client-side state and sample data.
 
-### Authentication and Onboarding
+## Technology stack
 
-- Email-based login and registration
-- Mobile number login
-- OTP verification and resend
-- Password recovery
-- Password visibility toggle
-- Form validation and error states
-- Profile completion
-- Username availability validation
-- Profile photo upload and cropping
-- Website customization and preview
+React 18 · JavaScript (ES modules) · Vite 6 · HTML5 · CSS3 · localStorage · Playwright · GitHub Actions · Vercel
 
-### Booking Management
+## Local development
 
-- Bookings dashboard
-- Fan booking requests
-- Accept and decline requests
-- Booking details side panel
-- Upcoming and past booking states
-- Booking link interaction
-- Simulated video call states
-
-### Availability Management
-
-- Weekly availability scheduling
-- Add, edit and remove time slots
-- Copy availability across days
-- Interactive calendar and unavailable date selection
-- Booking rules configuration
-- Save and discard changes
-- Unsaved changes confirmation
-- LocalStorage-based availability persistence
-
-### User Interface
-
-- Implementation based on 45 supplied Figma design states
-- Original design imagery and profile assets
-- Responsive desktop and mobile layouts
-- Interactive forms, dialogs, popovers and notifications
-- Loading, validation, success and error states
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20 or later
-- npm
-
-### Installation
+Prerequisites: Node.js 20 or later (Node.js 22 is used by CI), npm.
 
 ```bash
-npm install
-```
-
-### Development Server
-
-```bash
+npm ci
 npm run dev
 ```
 
-Open the local URL displayed in the terminal.
+Open the local URL printed by Vite (normally http://localhost:5173).
 
-### Production Build
+Build and preview the production bundle:
 
 ```bash
 npm run build
-```
-
-### Preview Production Build
-
-```bash
 npm run preview
 ```
 
-## Demo Credentials
+No environment variables, API keys or external services are required for the demo.
 
-| Field | Value |
-|---|---|
-| Email | aanya@example.com |
-| Password | Creator123! |
-| Mobile number | Any valid 10-digit number |
-| OTP | 123456 |
+## Testing and release verification
 
-For registration, use another valid email address and a password containing at least eight characters, including a letter, number and symbol.
-
-Usernames `aanya`, `admin` and `creator` demonstrate the username-unavailable validation state.
-
-## Application Walkthrough
-
-1. Open the landing page.
-2. Select Sign In or Join as a Creator.
-3. Complete email or mobile authentication.
-4. Complete the creator profile.
-5. Customize the creator website.
-6. Continue to the bookings dashboard.
-7. Configure weekly availability and booking rules.
-8. View, accept or decline booking requests.
-9. Explore booking details and upcoming call states.
-
-## Project Structure
-
-```text
-purplemerit-assignment/
-|-- public/
-|   |-- assets/
-|-- src/
-|   |-- App.js
-|   |-- Booking.js
-|   |-- styles.css
-|   |-- booking.css
-|-- tests/
-|   |-- assignment.spec.cjs
-|-- index.html
-|-- package.json
-|-- package-lock.json
-|-- playwright.config.cjs
-|-- playwright.live.config.cjs
-|-- vercel.json
-|-- README.md
-```
-
-## Quality Assurance
-
-Playwright is used for automated browser-based functional testing.
-
-### Install Test Browser
+The repository includes 23 Playwright browser tests covering the principal user journeys, negative validation scenarios, regression cases and selected mobile interactions.
 
 ```bash
 npx playwright install chromium
-```
-
-### Local Functional Testing
-
-```bash
 npx playwright test --config=playwright.config.cjs
-```
-
-### Live Deployment Testing
-
-```bash
 npx playwright test --config=playwright.live.config.cjs
 ```
 
-### Verified Results
+The first configuration runs tests locally; the second targets the deployed Vercel application.
 
-| Verification | Result |
-|---|---|
-| Local functional tests | 10/10 passed |
-| Live deployment functional tests | 10/10 passed |
+### Verified results — 18 December 2026
+
+| Check | Result |
+| --- | --- |
 | Production build | Passed |
-| Visual QA | 45 design states evaluated |
-| Mobile onboarding test | Passed |
+| Development browser regression suite | 23/23 passed (30.7 seconds) |
+| Live production browser suite | 23/23 passed (38.7 seconds) |
+| Test failures in these runs | 0 |
+| Vercel production deployment | Successful |
 
-The automated tests cover authentication, password validation, password recovery, OTP verification, profile validation, photo cropping, availability management, booking interactions, unsaved changes and mobile onboarding.
+- [Development QA run](https://github.com/Bhaskar86gh/PurpleMerit-assignment/actions/runs/50274848978)
+- [Live production QA run](https://github.com/Bhaskar86gh/PurpleMerit-assignment/actions/runs/50282092015)
 
-## Design Fidelity
+Verified application code revision: [ad81657](https://github.com/Bhaskar86gh/PurpleMerit-assignment/commit/ad81657fe49d344e317ab80fa76b5da60f0cbeed). Subsequent documentation-only changes do not alter that application code.
 
-The application was developed using the supplied Figma design references, covering 26 authentication and onboarding states and 19 booking-related states.
+The automated checks verify the covered interactions, including accepting and declining pending requests from the details drawer, cancelling upcoming bookings, invalid/overlapping availability ranges, date selection, website customization, logout and mobile booking actions. They are not an exhaustive certification of every possible interaction.
 
-Visual QA was performed using browser screenshots and pixel-difference comparisons. Multiple refinement cycles addressed layout, original image assets, calendar controls, booking cards, dialogs, spacing and side-panel presentation.
+## Design fidelity and implementation decisions
 
-Some visual differences remain in typography, icons, spacing, calendar presentation and dashboard variants. Exact pixel-perfect equivalence is not claimed.
+The implementation uses the 45 supplied Figma reference states as its design basis (26 authentication/onboarding and 19 booking-related states). Shared components are reused across states. Visual refinements include supplied SVG icon vectors, typography, sidebar spacing, availability controls, booking drawers and calendar presentation.
 
-Responsive adaptations have been implemented for smaller screens where desktop-only references were supplied.
+Some icon approximations, typography and spacing differences remain; exact pixel-perfect equivalence across all 45 states has not been verified on the final release. Responsive adaptations are provided for smaller screens.
 
-## Implementation Scope
+Pending requests have Accept/Decline actions; confirmed bookings have Cancel booking/Close actions. The latter is an implementation decision to avoid accepting or declining an already-confirmed booking.
 
-This is a frontend-focused recruitment assignment.
+## Scope and backend integration
 
-Authentication, OTP delivery, password recovery, social login, payments, refunds and video calls are simulated for demonstration purposes.
+This submission is a frontend prototype, not a live full-stack service. Authentication (including password reset and OTP), payments/refunds, video calls and booking-link interactions are simulated. Demo credentials are not real security credentials. Booking amounts and some dashboard metrics use sample data; navigation outside the requested workflows includes placeholders. There is no server-side authentication, database, real email/SMS delivery, payment processor or video conferencing integration.
 
-No real authentication server, payment gateway, email service, SMS service or video conferencing backend is connected.
+A future full-stack extension could introduce a Node.js REST API, database-backed user profiles and bookings, secure authentication, server-side availability validation and authorization, followed by email/SMS and other external integrations. These are proposed extensions, not implemented features.
 
-Please use the provided demonstration credentials rather than personal login credentials.
+## Project structure
 
-Additional navigation destinations outside the requested assignment scope are placeholders.
+```text
+src/
+  App.js                     Authentication and onboarding
+  Booking.js                 Booking and availability flows
+  design-icons.js            SVG icon components
+  styles.css                 Authentication and onboarding styles
+  booking.css                Booking and availability styles
+  main.js                    React entry point
+public/assets/               Application assets
+tests/
+  assignment.spec.cjs
+  functional-regression.spec.cjs
+  final-review.spec.cjs
+.github/workflows/qa.yml     Automated browser regression gate
+playwright.config.cjs       Local tests
+playwright.live.config.cjs  Live deployment tests
+vercel.json                 Deployment configuration
+```
 
-## Deployment
-
-The application is deployed on Vercel with GitHub integration.
-
-- Framework: Vite
-- Build command: `npm run build`
-- Output directory: `dist`
-- Environment variables: Not required
+The application is deployed on Vercel using the Vite build (`npm run build`, output: `dist`). Generated dependencies, build output, test reports and original design backups are excluded from source control.
 
 ## Author
 
-Bhaskar Ghosh
+Bhaskar Ghosh — [GitHub](https://github.com/Bhaskar86gh)
 
-Senior UI/UX Designer & Frontend Developer
-
-GitHub: https://github.com/Bhaskar86gh
-
-Developed for the Purple Merit frontend-focused technical assessment.
+Prepared for the Purple Merit technical assessment.
